@@ -8,7 +8,9 @@ import fs from 'node:fs';
 // both A-Z, a line with a character outside [A-Za-z0-9 ], and a line that
 // grows past 34 cleaned characters are all decided on the spot: the rest
 // of the line is skipped with a native newline search instead of being
-// walked byte by byte. Answers are written into one preallocated buffer that only ever doubles.
+// walked byte by byte. Answers are written into one preallocated buffer
+// that only ever doubles, so a flood of empty lines cannot force a
+// reallocation per answer.
 function solve(buf) {
   const n = buf.length;
   let out = Buffer.allocUnsafe(Math.max(1024, n >> 1));
